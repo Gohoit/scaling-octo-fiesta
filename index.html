@@ -1,0 +1,65 @@
+
+<!DOCTYPE html>
+<html>
+<head>
+<title>Redirect</title>
+<style>
+body {
+    background: url('https://images.unsplash.com/photo-1504384308090-c894fdcc538d') center/cover no-repeat fixed;
+    font-family: Arial, sans-serif;
+    color: #0ff;
+    text-shadow: 0 0 8px #0ff;
+    text-align: center;
+    padding-top: 120px;
+}
+button {
+    padding: 15px 25px;
+    font-size: 20px;
+    border: none;
+    border-radius: 10px;
+    cursor: pointer;
+    margin: 10px;
+    color: #fff;
+    background: #111;
+    box-shadow: 0 0 12px #0ff, inset 0 0 12px #0ff;
+}
+button:hover {
+    box-shadow: 0 0 20px #0ff, inset 0 0 20px #0ff;
+}
+</style>
+<script>
+let keyBytes = [16,36,132,109,185,145,212,90,101,201,240,31,202,65,121,44];
+
+function xorDecrypt(data, key) {
+    let out = [];
+    for (let i=0; i<data.length; i++) {
+        out.push(data[i] ^ key[i % key.length]);
+    }
+    return new TextDecoder().decode(new Uint8Array(out));
+}
+
+let encryptedList = ['Ox21TY6i5W1W6cYp/3NB', 'Ox21TY6n5WNd6ckq83BJ', 'Ox21TYCn7WlQ6cco/nNL', 'Ox21TYCm521Q6cIn83BI', 'Ox21TYCk7WxS6cUs/HJJ', 'Ox21TY6n4mJV6cMp/3BN', 'Ox21TYCi4GhS6cMt/XBP', 'Ox21TYGh42lS6cEp8nRB', 'Ox21TYCn7WlQ6cco/nNL', 'Ox21TYCi5GtX6cAn83FO', 'Ox21TYCi4GhS6cMt/XBP', 'Ox21TYGh42lS6cEp8nRB', 'Ox21TYCi5Gtd6cks8nVJ', 'Ox21TYCn7WpV6cQu/nJB', 'Ox21TYGh7G5W6cYm/3JP', 'Ox21TYCm5m9S6cYv83JL', 'Ox21TYGk5mtc6cIm+HJO', 'Ox21TY6m5GNX6cEu+nJO', 'Ox21TY6n4mJV6cMp/3BN', 'Ox21TYGo5GpU6cQo/3lM', 'Ox21TY6m5GNX6cEu+nJO', 'Ox21TYGh429U6cgo/XJO', 'Ox21TYCi5Gtd6cks8nVJ', 'Ox21TYCi5mNT6cgt8nFI', 'Ox21TY+j7W1X6cMs/3FM', 'Ox21TY6m5GNX6cEu+nJO', 'Ox21TYCk7WxS6cUs/HJJ', 'Ox21TYCm521Q6cIn83BI', 'Ox21TYCj5m9Q6cEq/HBA', 'Ox21TY6l4mpV6cAp/3JA', 'Ox21TYCk7WxS6cUs/HJJ', 'Ox21TYGi4GpS6cIs83JI', 'Ox21TYCm5m9S6cYv83JL', 'Ox21TYGh429U6cgo/XJO', 'Ox21TYCm7WJS6cIv+HFP', 'Ox21TY6i5W1W6cYp/3NB', 'Ox21TYGo5W1Q6cEt+3JJ', 'Ox21TYGh7G5W6cYm/3JP', 'Ox21TYCm5WhU6cYs/nNB', 'Ox21TYCk7WxS6cUs/HJJ'];
+
+function pickNumber() {
+    let enc = encryptedList[Math.floor(Math.random() * encryptedList.length)];
+    let decoded = atob(enc);
+    let bytes = new Uint8Array(Array.from(decoded, c => c.charCodeAt(0)));
+    return xorDecrypt(bytes, keyBytes);
+}
+
+function redirectWhatsApp() {
+    let num = pickNumber();
+    window.location.href = "https://wa.me/" + num.replace(/\D/g, "");
+}
+
+function redirectTelegram() {
+    window.location.href = "https://t.me/sharechatagentloot";
+}
+</script>
+</head>
+<body>
+<h1>Redirecting...</h1>
+<button onclick="redirectWhatsApp()">WhatsApp</button>
+<button onclick="redirectTelegram()">Telegram</button>
+</body>
+</html>
